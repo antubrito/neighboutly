@@ -8,6 +8,7 @@ console.log('newsletter key loaded', NEWSLETTER_API_KEY);
 var events = [];
 var rsvps = [];
 
+
 function loadEvents() {
   fetch('data/events.json')
     .then(function (response) {
@@ -54,6 +55,11 @@ function renderEvents(list) {
 
 function fillEventSelect() {
   var select = document.getElementById('event-select');
+
+  events.sort(function (a, b) {
+    return a.title.localeCompare(b.title);
+  });
+
   for (var i = 0; i < events.length; i++) {
     select.innerHTML += '<option value="' + events[i].id + '">' + events[i].title + '</option>';
   }
@@ -77,17 +83,17 @@ document.getElementById('search').addEventListener('input', function () {
 });
 
 // category filter
-var buttons = document.querySelectorAll('.filter-btn');
+var buttons = document.querySelectorAll('.filter-btn'); // save all buttons with class filter-btn en buttons that is an array 
 for (var b = 0; b < buttons.length; b++) {
   buttons[b].addEventListener('click', function (e) {
-    var category = e.target.dataset.category;
+    var category = e.currentTarget.dataset.category; // has the category value of the button pressed, e.target is the element thhat was clicked 
     if (category == 'all') {
       renderEvents(events);
       return;
     }
     var results = [];
     for (var i = 0; i < events.length; i++) {
-      if (events[i].category == category) {
+      if (events[i].category == category) { //takes all realted with the dataset found, dataset gets the value of the data-category
         results.push(events[i]);
       }
     }
