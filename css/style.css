@@ -136,6 +136,8 @@ body {
   margin-bottom: 12px;
   font-size: 16px;
   border: 1px solid #dddddd;
+  box-sizing: border-box;
+  
 }
 
 .submit {
