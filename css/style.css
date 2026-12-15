@@ -4,7 +4,7 @@ body {
   font-family: Arial, sans-serif;
   margin: 0;
   background: #ffffff;
-  color: #333333;
+  color: #0d0d0d;
 }
 
 *:focus {
@@ -95,6 +95,7 @@ body {
   margin: 0 20px 20px 0;
   border: 1px solid #eeeeee;
   background: #fafafa;
+
 }
 
 #events .card h3 {
@@ -103,8 +104,9 @@ body {
 }
 
 .event-meta {
-  color: #bbbbbb;
-  font-size: 13px;
+  color: #2c37c6;
+  font-size:15px;
+  font-weight: 800;
 }
 
 .event-desc {
