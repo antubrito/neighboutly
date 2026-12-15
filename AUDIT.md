@@ -59,7 +59,13 @@ body - Line 3
 - Root cause: The foreground text colors are too light compared to their background colors, resulting in insufficient contrast and making the text difficult to read.
 - Severity: Low.
 - Recommended fix:
- Use darker foreground colors to increase the contrast between the text and background. Use bold text where appropriate to improve readability.
+ Use darker foreground colors to increase the contrast between the text and background. Use bold text where appropriate to improve readability and increase a litlle the font.
+
+ .event-meta {
+  color: #2c37c6;
+  font-size:15px;
+  font-weight: 800;
+}
 
 
 ---------
