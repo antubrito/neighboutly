@@ -20,7 +20,7 @@ Where: index.html, line 11 in the img in the header tag. <img src="img/logo.svg"
 
 Evidence: When the image fails to load or is unavailable, there is no alternative text to describe its content.
 
-Who it affects: Visually impaired users who rely on screen readers, as well as users who cannot load images.
+Who it affects: Visually impaired users who rely on screen readers.
 
 Root cause: The image element was implemented without the alt attribute, which provides an accessible text alternative.
 
@@ -36,7 +36,7 @@ What: The <select> element does not have an associated <label> element to descri
 
 Where: index.html, line 42: <select id="event-select"></select> and js/app.js, line 55: fillEventSelect() function, which dynamically populates the event selection dropdown.
 
-Evidence: The dropdown does not have an associated label identifying what the user is expected to select. This can make it difficult for screen reader users to understand the purpose of the field.
+Evidence: The dropdown does not have an associated label identifying what the user is expected to select. 
 
 Who it affects: Visually impaired users who rely on screen readers and users who may have difficulty identifying the purpose of form fields.
 
@@ -82,26 +82,23 @@ Recommended fix:
 ISSUE #4
 ---------
 
-What: The <html> element does not have a lang attribute.
+What: The HTML document does not declare its primary language.
 
 Where: index.html, line 2, <html> element.
 
-Evidence: Screen readers use the document's language information to determine how to pronounce and announce text. Without a valid lang attribute, a screen reader may use the user's default language settings, which can result in incorrect pronunciation, especially when the website content is written in a different language.
+Evidence: Screen readers use the document's language declaration to determine how to pronounce and announce text. Without it, they may rely on automatic language detection, which is not always reliable.
 
-Who it affects: This issue primarily affects people who are blind or have low vision and rely on screen readers. It can also affect multilingual users who navigate websites written in different languages.
+Who it affects: Users who rely on screen readers, particularly people who are blind or have low vision.
 
-Root cause: The opening <html> element is missing the lang attribute.
+Root cause: The HTML document does not explicitly declare its primary language, leaving browsers and assistive technologies to rely on automatic language detection or default settings.
 
 Severity: Low.
 
-Recommended fix:  Add a valid lang attribute to the <html> element to identify the primary language of the document.
+Recommended fix: Add the appropriate lang attribute to the opening <html> element to explicitly identify the primary language of the document.
 
 <html lang="en">
-.
-,
-</html>
 
-Use lang="en" for English, lang="es" for Spanish, or the appropriate language code for the primary language of the page. 
+Use lang="en" for English, lang="es" for Spanish, or the appropriate language code for the primary language of the page.
 
 
 ---------
@@ -161,7 +158,7 @@ What: Website contains an insecure HTTP resource (mixed content).
 
 Where: index.html, line 20. app.js:100
 
-Evidence: The website attempts to retrieve weather data from Open-Meteo using an insecure connection. The browser blocks this request because the website is served over HTTPS.
+Evidence: The website attempts to retrieve weather data from "Open Meteo" using an insecure connection. The browser blocks this request because the website is served over HTTPS.
 
 Who it affects: All website visitors, particularly those using browsers that automatically block insecure content. Weather information may not display correctly.
 
@@ -172,6 +169,8 @@ Severity: Low.
 Recommended fix: Replace the insecure HTTP URL with its secure HTTPS equivalent:
 - Current: http://api.open-meteo.com/v1/forecast
 - Corrected: https://api.open-meteo.com/v1/forecast
+
+
 
 ---------
 ISSUE #8
@@ -213,7 +212,6 @@ Evidence: Submitting the following input caused the entire page background to tu
 
 <img src="x" onerror="document.body.style.background='red'">
 
-The image source is invalid, which triggers the onerror event. The JavaScript inside the event handler then changes the background color of the entire page to red. This confirms that user provided HTML and JavaScript are being interpreted and executed by the browser.
 
 Who it affects: Website owners and their customers. Website owners may face security risks, reputational damage, and loss of customer trust. Customers may be exposed to malicious scripts that could access sensitive information or perform unauthorized actions.
 
@@ -221,22 +219,42 @@ Root cause: The user's provided name is inserted into the HTML without being saf
 
 Severity: High. User input can execute JavaScript in the browser, potentially allowing malicious actions beyond changing the page's appearance.
 
-Recommended fix: Treat all user provided input as text, not HTML. Use safe DOM methods such as textContent instead of innerHTML when displaying user-provided content. If HTML must be allowed, use a trusted HTML sanitization library with a strict allowlist. 
+Recommended fix: Treat all user provided input as text, not HTML. The  textContent has to be used instead of innerHTML. 
 
 
-
+---------
 ISSUE #10
+---------
 
 What: Improper responsive layout and inefficient use of available screen space.
 
-Where: Upcoming Events page – header, content container, search field and event cards.
+Where: Upcoming Events page in the  header, content container, search field and event cards.
 
 Evidence: The page displays excessive unused horizontal space on the right. The header and event grid do not fully adapt to the available viewport width. Event cards also contain excessive vertical whitespace.
 
 Who it affects: Users accessing the website across different screen sizes, including desktop, tablet and mobile devices.
 
-Root cause: Potential fixed-width containers, restrictive CSS layout properties or insufficient responsive breakpoints. Source code inspection is required to confirm.
+Root cause: Potential fixed width containers, restrictive CSS layout properties or insufficient responsive breakpoints. Source code inspection is required to confirm.
 
 Severity: Medium.
 
 Recommended fix: Implement a fluid responsive layout using CSS Grid or Flexbox, flexible container widths and appropriate media queries. Display three columns on larger screens, two columns on tablets and one column on mobile devices.
+
+
+---------
+ISSUE #11
+---------
+
+What: Incorrect category filtering due to improper access to HTML data attributes, potentially preventing events from being filtered correctly.
+
+Where: In the HTML, in the Upcoming Events page, in the logic the category filter buttons and JavaScript category filtering logic.
+
+Evidence: When we filter events using the category buttons, the page sometimes displays empty results instead of showing the events that match the selected category, even though matching events exist.
+
+Who it affects: All users attempting to filter upcoming events by category, including users looking for specific types of events.
+
+Root cause: Incorrect access to HTML custom data attributes in the JavaScript click event handler.  
+
+Severity: High.
+
+Recommended fix: In app.js, line 96, replace e.target.data.category with e.currentTarget.dataset.category. The dataset property is the correct JavaScript method for accessing HTML custom attributes such as data-category. For example, when a user clicks the Workshops button (data-category="Workshop"), JavaScript retrieves "Workshop" correctly, ensuring that only matching events are displayed.
