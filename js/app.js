@@ -57,7 +57,7 @@ function fillEventSelect() {
   var select = document.getElementById('event-select');
 
   events.sort(function (a, b) {
-    return a.title.localeCompare(b.title);
+    return a.title.localeCompare(b.title);  // sort by title 
   });
 
   for (var i = 0; i < events.length; i++) {
