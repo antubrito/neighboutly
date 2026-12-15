@@ -15,7 +15,8 @@
 ISSUE #1
 ---------
 - What: The image img.logo in the navigation bar is missing an alt attribute.
-- Where: index.html, line 11 in the img in the header tag. <img src="img/logo.svg" class="logo">
+- Where: index.html, line 11 in the img in the header tag. 
+  <img src="img/logo.svg" class="logo">
 - Evidence: When the image fails to load or is unavailable, there is no alternative text to describe its content.
 - Who it affects: Visually impaired users who rely on screen readers.
 - Root cause: The image element was implemented without the alt attribute, which provides an accessible text alternative.
@@ -173,4 +174,7 @@ ISSUE #11
 - Who it affects: All users attempting to filter upcoming events by category, including users looking for specific types of events.
 - Root cause: Incorrect access to HTML custom data attributes in the JavaScript click event handler.  
 - Severity: High.
-- Recommended fix: In app.js, line 96, replace e.target.data.category with e.currentTarget.dataset.category. The dataset property is the correct JavaScript method for accessing HTML custom attributes such as data-category. For example, when a user clicks the Workshops button (data-category="Workshop"), JavaScript retrieves "Workshop" correctly, ensuring that only matching events are displayed.
+- Recommended fix: In app.js, line 96, replace e.target.dataset.category with e.currentTarget.dataset.category.
+The e.target property identifies the specific HTML element that was clicked, which could be the <span> inside the button rather than the button itself. Since the <span> does not contain the data-category attribute, the category may return undefined.
+Using e.currentTarget ensures that always references the button to which the event listener is attached, regardless of where the user clicks within it. The dataset.category property then correctly retrieves the value of the data-category attribute.
+This ensures that the category filters work consistently and display the corresponding events.
