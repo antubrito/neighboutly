@@ -14,36 +14,24 @@
 ---------
 ISSUE #1
 ---------
-What: The image img.logo in the navigation bar is missing an alt attribute.
-
-Where: index.html, line 11 in the img in the header tag. <img src="img/logo.svg" class="logo">
-
-Evidence: When the image fails to load or is unavailable, there is no alternative text to describe its content.
-
-Who it affects: Visually impaired users who rely on screen readers.
-
-Root cause: The image element was implemented without the alt attribute, which provides an accessible text alternative.
-
-Severity: Low. 
-
-Recommended fix: Add a descriptive alt attribute to the image element to provide alternative text for screen readers. For example, use alt="Website logo" to describe the image content.
+- What: The image img.logo in the navigation bar is missing an alt attribute.
+- Where: index.html, line 11 in the img in the header tag. <img src="img/logo.svg" class="logo">
+- Evidence: When the image fails to load or is unavailable, there is no alternative text to describe its content.
+- Who it affects: Visually impaired users who rely on screen readers.
+- Root cause: The image element was implemented without the alt attribute, which provides an accessible text alternative.
+- Severity: Low. 
+- Recommended fix: Add a descriptive alt attribute to the image element to provide alternative text for screen readers. For example, use alt="Website logo" to describe the image content.
 
 
 ---------
 ISSUE #2
 ---------
-What: The <select> element does not have an associated <label> element to describe its purpose.
-
-Where: index.html, line 42: <select id="event-select"></select> and js/app.js, line 55: fillEventSelect() function, which dynamically populates the event selection dropdown.
-
-Evidence: The dropdown does not have an associated label identifying what the user is expected to select. 
-
-Who it affects: Visually impaired users who rely on screen readers and users who may have difficulty identifying the purpose of form fields.
-
-Root cause: The <select> element was created without an associated <label> element or an accessible name.
-
+- What: The <select> element does not have an associated <label> element to describe its purpose.
+- Where: index.html, line 42: <select id="event-select"></select> and js/app.js, line 55: fillEventSelect() function, which dynamically populates the event selection dropdown.
+- Evidence: The dropdown does not have an associated label identifying what the user is expected to select. 
+- Who it affects: Visually impaired users who rely on screen readers and users who may have difficulty identifying the purpose of form fields.
+- Root cause: The <select> element was created without an associated <label> element or an accessible name.
 Severity: Low.
-
 Recommended fix:
 
 <label for="event-select">Select an event:</label>
@@ -54,11 +42,10 @@ Recommended fix:
 ---------
 ISSUE #3
 ---------
+- What: Background and foreground colors do not have a sufficient contrast ratio.
+Where:  
 
-What: Background and foreground colors do not have a sufficient contrast ratio.
-
-Where:  style.css 
-
+style.css 
 div#weather.weather - Line 51
 div.event-meta - Line 105 
 div.card - Line 90 
@@ -66,83 +53,54 @@ div.spots - Line 116
 p.about-text - Line 116
 body - Line 3
 
-Evidence: Low-contrast text is difficult or impossible for many users to read.
-
-Who it affects: Users with visual impairments, low vision, color vision deficiencies, and anyone who has difficulty distinguishing text from its background.
-
-Root cause: The foreground text colors are too light compared to their background colors, resulting in insufficient contrast and making the text difficult to read.
-
-Severity: Low.
-
-Recommended fix:
+- Evidence: Low-contrast text is difficult or impossible for many users to read.
+- Who it affects: Users with visual impairments, low vision, color vision deficiencies, and anyone who has difficulty distinguishing text from its background.
+- Root cause: The foreground text colors are too light compared to their background colors, resulting in insufficient contrast and making the text difficult to read.
+- Severity: Low.
+- Recommended fix:
  Use darker foreground colors to increase the contrast between the text and background. Use bold text where appropriate to improve readability.
 
 
 ---------
 ISSUE #4
 ---------
-
-What: The HTML document does not declare its primary language.
-
-Where: index.html, line 2, <html> element.
-
-Evidence: Screen readers use the document's language declaration to determine how to pronounce and announce text. Without it, they may rely on automatic language detection, which is not always reliable.
-
-Who it affects: Users who rely on screen readers, particularly people who are blind or have low vision.
-
-Root cause: The HTML document does not explicitly declare its primary language, leaving browsers and assistive technologies to rely on automatic language detection or default settings.
-
-Severity: Low.
-
-Recommended fix: Add the appropriate lang attribute to the opening <html> element to explicitly identify the primary language of the document.
-
+- What: The HTML document does not declare its primary language.
+- Where: index.html, line 2, <html> element.
+- Evidence: Screen readers use the document's language declaration to determine how to pronounce and announce text. Without it, they may rely on automatic language detection, which is not always reliable.
+- Who it affects: Users who rely on screen readers, particularly people who are blind or have low vision.
+- Root cause: The HTML document does not explicitly declare its primary language, leaving browsers and assistive technologies to rely on automatic language detection or default settings.
+- Severity: Low.
+- Recommended fix: Add the appropriate lang attribute to the opening <html> element to explicitly identify the primary language of the document.
 <html lang="en">
-
 Use lang="en" for English, lang="es" for Spanish, or the appropriate language code for the primary language of the page.
 
 
 ---------
 ISSUE #5
 ---------
-
-What: Event options in the combobox are not sorted alphabetically.
-
-Where: js/app.js, line 55 — function fillEventSelect().
-
-Evidence: The event titles in the combobox are displayed without alphabetical order.
-
-Who it affects: Users who need to find and select a specific event easily and quickly.
-
-Root cause: The events are not sorted alphabetically before being added to the combobox.
-
-Severity: Low.
-
-Recommended fix: Modify the fillEventSelect() function to sort the events alphabetically by title before adding them to the combobox using the for loop.
-
+- What: Event options in the combobox are not sorted alphabetically.
+- Where: js/app.js, line 55 — function fillEventSelect().
+- Evidence: The event titles in the combobox are displayed without alphabetical order.
+- Who it affects: Users who need to find and select a specific event easily and quickly.
+- Root cause: The events are not sorted alphabetically before being added to the combobox.
+- Severity: Low.
+- Recommended fix: Modify the fillEventSelect() function to sort the events alphabetically by title before adding them to the combobox using the for loop.
 events.sort(function (a, b) {
   return a.title.localeCompare(b.title);
 });
-
 This code should be placed inside the fillEventSelect() function, immediately before the for loop.
 
 
 ---------
 ISSUE #6
 ---------
-
-What: Document does not have a main landmark.
-
-Where: index.html, line 19.
-
-Evidence: The page does not contain a <main> element to identify its primary content.
-
-Who it affects: Screen reader users who need to navigate the web page and locate its main content easily.
-
-Root cause: The primary content of the page is not wrapped inside a semantic <main> element.
-
-Severity: Low.
-
-Recommended fix: Modify the index.html file by adding a <main> element around the primary content of the page. Ensure that the document contains only one visible main landmark.
+- What: Document does not have a main landmark.
+- Where: index.html, line 19.
+- Evidence: The page does not contain a <main> element to identify its primary content.
+- Who it affects: Screen reader users who need to navigate the web page and locate its main content easily.
+- Root cause: The primary content of the page is not wrapped inside a semantic <main> element.
+- Severity: Low.
+- Recommended fix: Modify the index.html file by adding a <main> element around the primary content of the page. Ensure that the document contains only one visible main landmark.
 
 <main>
   <!-- Primary page content -->
@@ -153,108 +111,66 @@ Recommended fix: Modify the index.html file by adding a <main> element around th
 ---------
 ISSUE #7
 ---------
-
-What: Website contains an insecure HTTP resource (mixed content).
-
-Where: index.html, line 20. app.js:100
-
-Evidence: The website attempts to retrieve weather data from "Open Meteo" using an insecure connection. The browser blocks this request because the website is served over HTTPS.
-
-Who it affects: All website visitors, particularly those using browsers that automatically block insecure content. Weather information may not display correctly.
-
-Root cause: Insecure URL – Open-Meteo API (api.open-meteo.com/v1/forecast).
-
-Severity: Low.
-
-Recommended fix: Replace the insecure HTTP URL with its secure HTTPS equivalent:
-- Current: http://api.open-meteo.com/v1/forecast
-- Corrected: https://api.open-meteo.com/v1/forecast
+- What: Website contains an insecure HTTP resource (mixed content).
+- Where: index.html, line 20. app.js:100
+- Evidence: The website attempts to retrieve weather data from "Open Meteo" using an insecure connection. The browser blocks this request because the website is served over HTTPS.
+- Who it affects: All website visitors, particularly those using browsers that automatically block insecure content. Weather information may not display correctly.
+- Root cause: Insecure URL – Open-Meteo API (api.open-meteo.com/v1/forecast).
+- Severity: Low.
+-Recommended fix: Replace the insecure HTTP URL with its secure HTTPS equivalent:
+  Current: http://api.open-meteo.com/v1/forecast
+  Corrected: https://api.open-meteo.com/v1/forecast
 
 
 
 ---------
 ISSUE #8
 ---------
-What:
-
-The HTML document does not have a meta description.
-
-Where:
-  index.html, line 7 (<head> section).
-
-Evidence:
-  Search engines may use meta descriptions to summarize webpage content in search results. Without one, they may generate their own description.
-
-Who it affects:
-   Website owners and visitors using search engines to find relevant pages.
-
-Root cause:
-
-  The HTML document is missing the <meta name="description"> element inside the <head> section.
-
-Severity: Low.
-
-Recommended fix:
-  Add a descriptive meta tag inside the <head> section:
-
-  <meta name="description" content="A brief and accurate description of the webpage co
+- What: The HTML document does not have a meta description.
+- Where: index.html, line 7 (<head> section).
+- Evidence: Search engines may use meta descriptions to summarize webpage content in search results. Without one, they may generate their own description.
+- Who it affects: Website owners and visitors using search engines to find relevant pages.
+- Root cause: The HTML document is missing the <meta name="description"> element inside the <head> section.
+- Severity: Low.
+- Recommended fix: Add a descriptive meta tag inside the <head> section:
+  <meta name="description" content="A brief and accurate description" 
 
 
 
 ---------
 ISSUE #9
 ---------
-HTML Injection and Cross-Site Scripting (XSS) vulnerability.
-
-Where: index.html, line 40.
-
-Evidence: Submitting the following input caused the entire page background to turn red:
-
+- HTML Injection and Cross-Site Scripting (XSS) vulnerability.
+- Where: index.html, line 40.
+- Evidence: Submitting the following input caused the entire page background to turn red:
 <img src="x" onerror="document.body.style.background='red'">
-
-
-Who it affects: Website owners and their customers. Website owners may face security risks, reputational damage, and loss of customer trust. Customers may be exposed to malicious scripts that could access sensitive information or perform unauthorized actions.
-
-Root cause: The user's provided name is inserted into the HTML without being safely handled as plain text. The website does not properly prevent user-supplied HTML and JavaScript from being interpreted by the browser.
-
-Severity: High. User input can execute JavaScript in the browser, potentially allowing malicious actions beyond changing the page's appearance.
-
-Recommended fix: Treat all user provided input as text, not HTML. The  textContent has to be used instead of innerHTML. 
+- Who it affects: Website owners and their customers. Website owners may face security risks, reputational damage, and loss of customer trust. Customers may be exposed to malicious scripts that could access sensitive information or perform unauthorized actions.
+- Root cause: The user's provided name is inserted into the HTML without being safely handled as plain text. The website does not properly prevent user-supplied HTML and JavaScript from being interpreted by the browser.
+- Severity: High. User input can execute JavaScript in the browser, potentially allowing malicious actions beyond changing the page's appearance.
+- Recommended fix: Treat all user provided input as text, not HTML. The  textContent has to be used instead of innerHTML. 
 
 
 ---------
 ISSUE #10
 ---------
 
-What: Improper responsive layout and inefficient use of available screen space.
-
-Where: Upcoming Events page in the  header, content container, search field and event cards.
-
-Evidence: The page displays excessive unused horizontal space on the right. The header and event grid do not fully adapt to the available viewport width. Event cards also contain excessive vertical whitespace.
-
-Who it affects: Users accessing the website across different screen sizes, including desktop, tablet and mobile devices.
-
-Root cause: Potential fixed width containers, restrictive CSS layout properties or insufficient responsive breakpoints. Source code inspection is required to confirm.
-
-Severity: Medium.
-
-Recommended fix: Implement a fluid responsive layout using CSS Grid or Flexbox, flexible container widths and appropriate media queries. Display three columns on larger screens, two columns on tablets and one column on mobile devices.
+- What: Improper responsive layout and inefficient use of available screen space.
+- Where: Upcoming Events page in the  header, content container, search field and event cards.
+- Evidence: The page displays excessive unused horizontal space on the right. The header and event grid do not fully adapt to the available viewport width. Event cards also contain excessive vertical whitespace.
+- Who it affects: Users accessing the website across different screen sizes, including desktop, tablet and mobile devices.
+- Root cause: Potential fixed width containers, restrictive CSS layout properties or insufficient responsive breakpoints. Source code inspection is required to confirm.
+- Severity: Medium.
+- Recommended fix: Implement a fluid responsive layout using CSS Grid or Flexbox, flexible container widths and appropriate media queries. Display three columns on larger screens, two columns on tablets and one column on mobile devices.
 
 
 ---------
 ISSUE #11
 ---------
 
-What: Incorrect category filtering due to improper access to HTML data attributes, potentially preventing events from being filtered correctly.
-
-Where: In the HTML, in the Upcoming Events page, in the logic the category filter buttons and JavaScript category filtering logic.
-
-Evidence: When we filter events using the category buttons, the page sometimes displays empty results instead of showing the events that match the selected category, even though matching events exist.
-
-Who it affects: All users attempting to filter upcoming events by category, including users looking for specific types of events.
-
-Root cause: Incorrect access to HTML custom data attributes in the JavaScript click event handler.  
-
-Severity: High.
-
-Recommended fix: In app.js, line 96, replace e.target.data.category with e.currentTarget.dataset.category. The dataset property is the correct JavaScript method for accessing HTML custom attributes such as data-category. For example, when a user clicks the Workshops button (data-category="Workshop"), JavaScript retrieves "Workshop" correctly, ensuring that only matching events are displayed.
+- What: Incorrect category filtering due to improper access to HTML data attributes, potentially preventing events from being filtered correctly.
+- Where: In the HTML, in the Upcoming Events page, in the logic the category filter buttons and JavaScript category filtering logic.
+- Evidence: When we filter events using the category buttons, the page sometimes displays empty results instead of showing the events that match the selected category, even though matching events exist.
+- Who it affects: All users attempting to filter upcoming events by category, including users looking for specific types of events.
+- Root cause: Incorrect access to HTML custom data attributes in the JavaScript click event handler.  
+- Severity: High.
+- Recommended fix: In app.js, line 96, replace e.target.data.category with e.currentTarget.dataset.category. The dataset property is the correct JavaScript method for accessing HTML custom attributes such as data-category. For example, when a user clicks the Workshops button (data-category="Workshop"), JavaScript retrieves "Workshop" correctly, ensuring that only matching events are displayed.
