@@ -118,7 +118,7 @@ ISSUE #6
 ---------
 ISSUE #7
 ---------
-- What: Website contains an insecure HTTP resource (mixed content).
+- What: Website contains an insecure HTTP resource (mixed content) and .
 - Where: index.html, line 20. app.js:100
 - Evidence: The website attempts to retrieve weather data from "Open Meteo" using an insecure connection. The browser blocks this request because the website is served over HTTPS.
 - Who it affects: All website visitors, particularly those using browsers that automatically block insecure content. Weather information may not display correctly.
@@ -128,7 +128,9 @@ ISSUE #7
   Current: http://api.open-meteo.com/v1/forecast
   Corrected: https://api.open-meteo.com/v1/forecast
 
-
+   fetch() starts the request.
+  .then() waits for the result of the previous operation.
+- .catch() handles errors in the chain.
 
 ---------
 ISSUE #8
@@ -190,7 +192,7 @@ ISSUE #12
 ---------
 
 - What: Invalid JSON data in localStorage causes a JavaScript parsing error when retrieving recent RSVP records.
-Where: app.js, in the RSVP form submission handler and the renderRecent() function, line 131.
+Where: app.js, in the RSVP form submission handler and the renderRecent() function, line 137.
 - Evidence: The browser console displays the error Uncaught SyntaxError: "[object Object]" is not valid JSON when the renderRecent() function attempts to retrieve and parse the stored RSVP data.
 - Who it affects: Users accessing the Recent RSVPs section. Previously stored RSVP records may not display correctly.
 - Root cause: The RSVP data is saved to localStorage without using JSON.stringify() and JavaScript converts the array of objects into an invalid string ([object Object]) producing a syntax error.
