@@ -1,18 +1,18 @@
 
 
 
-/*********************************/
+/________________________________/
+
       PERFORMANCE:    81
       ACCESSIBILITY:  56
       BEST PRACTICES: 73
       SEO:            82
-/*********************************/
+/________________________________/
 
 
-/********** Accessibility ***********/
 
 ---------
-ISSUE #1
+ISSUE #1 Missing Alternative Text for Logo Image
 ---------
 - What: The image img.logo in the navigation bar is missing an alt attribute.
 - Where: index.html, line 11 in the img in the header tag. 
@@ -25,7 +25,7 @@ ISSUE #1
 
 
 ---------
-ISSUE #2
+ISSUE #2  Missing Accessible Label for Event Selection Dropdown
 ---------
 - What: The <select> element does not have an associated <label> element to describe its purpose.
 - Where: index.html, line 42: <select id="event-select"></select> and js/app.js, line 55: fillEventSelect() function, which dynamically populates the event selection dropdown.
@@ -41,7 +41,7 @@ Recommended fix:
 
 
 ---------
-ISSUE #3
+ISSUE #3  Insufficient Color Contrast
 ---------
 - What: Background and foreground colors do not have a sufficient contrast ratio.
 Where:  
@@ -69,7 +69,7 @@ body - Line 3
 
 
 ---------
-ISSUE #4
+ISSUE #4 
 ---------
 - What: The HTML document does not declare its primary language.
 - Where: index.html, line 2, <html> element.
@@ -83,7 +83,7 @@ Use lang="en" for English, lang="es" for Spanish, or the appropriate language co
 
 
 ---------
-ISSUE #5
+ISSUE #5  Event Options Not Sorted Alphabetically
 ---------
 - What: Event options in the combobox are not sorted alphabetically.
 - Where: js/app.js, line 55 — function fillEventSelect().
@@ -99,7 +99,7 @@ This code should be placed inside the fillEventSelect() function, immediately be
 
 
 ---------
-ISSUE #6
+ISSUE #6    Missing < Main > TAG
 ---------
 - What: Document does not have a main landmark.
 - Where: index.html, line 19.
@@ -115,8 +115,8 @@ ISSUE #6
 
 
 
----------
-ISSUE #7
+---------   
+ISSUE #7   Insecure HTTP Resource (Mixed Content)
 ---------
 - What: Website contains an insecure HTTP resource (mixed content) and .
 - Where: index.html, line 20. app.js:100
@@ -128,12 +128,10 @@ ISSUE #7
   Current: http://api.open-meteo.com/v1/forecast
   Corrected: https://api.open-meteo.com/v1/forecast
 
-   fetch() starts the request.
-  .then() waits for the result of the previous operation.
-- .catch() handles errors in the chain.
+
 
 ---------
-ISSUE #8
+ISSUE #8    Missing Meta Description
 ---------
 - What: The HTML document does not have a meta description.
 - Where: index.html, line 7 (<head> section).
@@ -147,7 +145,7 @@ ISSUE #8
 
 
 ---------
-ISSUE #9
+ISSUE #9   HTML Injection and Cross-Site Scripting (XSS) Vulnerability
 ---------
 - HTML Injection and Cross-Site Scripting (XSS) vulnerability.
 - Where: index.html, line 40.
@@ -160,7 +158,7 @@ ISSUE #9
 
 
 ---------
-ISSUE #10
+ISSUE #10   Improper Responsive Layout and Screen Space Utilization
 ---------
 
 - What: Improper responsive layout and inefficient use of available screen space.
@@ -173,7 +171,7 @@ ISSUE #10
 
 
 ---------
-ISSUE #11
+ISSUE #11 All Event Spots Are Displayed as Zero
 ---------
 
 - What: Incorrect category filtering due to improper access to HTML data attributes, potentially preventing events from being filtered correctly.
@@ -188,7 +186,7 @@ Using e.currentTarget ensures that always references the button to which the eve
 This ensures that the category filters work consistently and display the corresponding events.
 
 ---------
-ISSUE #12
+ISSUE #12  Invalid JSON Format in LocalStorage
 ---------
 
 - What: Invalid JSON data in localStorage causes a JavaScript parsing error when retrieving recent RSVP records.
@@ -198,10 +196,12 @@ Where: app.js, in the RSVP form submission handler and the renderRecent() functi
 - Root cause: The RSVP data is saved to localStorage without using JSON.stringify() and JavaScript converts the array of objects into an invalid string ([object Object]) producing a syntax error.
 - Severity: High.
 - Recommended fix: Use JSON.stringify() when saving the RSVP data to localStorage to convert the JavaScript array into a valid JSON string.
+
+Run beofre in the console localStorage.removeItem('rsvps'); to delete the old RSVP data stored in the browser's Local Storage.
+
 Replace:
 localStorage.setItem('rsvps', rsvps);
 With:
 localStorage.setItem('rsvps', JSON.stringify(rsvps));
-Keep JSON.parse() in the renderRecent() function to convert the stored JSON string back into a JavaScript array.
-This ensures that RSVP records are stored in a valid JSON format and can be retrieved correctly without causing parsing errors.
+
 
