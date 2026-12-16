@@ -184,3 +184,22 @@ ISSUE #11
 The e.target property identifies the specific HTML element that was clicked, which could be the <span> inside the button rather than the button itself. Since the <span> does not contain the data-category attribute, the category may return undefined.
 Using e.currentTarget ensures that always references the button to which the event listener is attached, regardless of where the user clicks within it. The dataset.category property then correctly retrieves the value of the data-category attribute.
 This ensures that the category filters work consistently and display the corresponding events.
+
+---------
+ISSUE #12
+---------
+
+- What: Invalid JSON data in localStorage causes a JavaScript parsing error when retrieving recent RSVP records.
+Where: app.js, in the RSVP form submission handler and the renderRecent() function, line 131.
+- Evidence: The browser console displays the error Uncaught SyntaxError: "[object Object]" is not valid JSON when the renderRecent() function attempts to retrieve and parse the stored RSVP data.
+- Who it affects: Users accessing the Recent RSVPs section. Previously stored RSVP records may not display correctly.
+- Root cause: The RSVP data is saved to localStorage without using JSON.stringify() and JavaScript converts the array of objects into an invalid string ([object Object]) producing a syntax error.
+- Severity: High.
+- Recommended fix: Use JSON.stringify() when saving the RSVP data to localStorage to convert the JavaScript array into a valid JSON string.
+Replace:
+localStorage.setItem('rsvps', rsvps);
+With:
+localStorage.setItem('rsvps', JSON.stringify(rsvps));
+Keep JSON.parse() in the renderRecent() function to convert the stored JSON string back into a JavaScript array.
+This ensures that RSVP records are stored in a valid JSON format and can be retrieved correctly without causing parsing errors.
+
