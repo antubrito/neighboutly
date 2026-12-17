@@ -129,16 +129,16 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   rsvps.push({ name: name, email: email, event: ev.title });
   localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
-  document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+  document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
   renderRecent();
 });
 
 function renderRecent() {
   rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
   var list = document.getElementById('recent-list');
-  list.innerHTML = '';
+  list.textContent = '';
   for (var i = 0; i < rsvps.length; i++) {
-    list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+    list.textContent += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
   }
 }
 
