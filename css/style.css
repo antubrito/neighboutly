@@ -3,7 +3,7 @@
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background: #ffffff;
+  background: #bcc8db;
   color: #0d0d0d;
 }
 
@@ -12,7 +12,7 @@ body {
 }
 
 #header {
-  background: #2e7d6b;
+  background: #2b2d70;
   height: 80px;
   padding: 10px 40px;
 }
@@ -49,8 +49,8 @@ body {
 }
 
 .weather {
-  background: #e8f5f1;
-  color: #2e7d6b;
+  background: #8697c4;
+  color: #122181;
   padding: 10px 40px;
   font-size: 14px;
 }
@@ -73,9 +73,9 @@ body {
 }
 
 .filter-btn {
-  background: #ffffff;
-  border: 2px solid #2e7d6b;
-  color: #2e7d6b;
+  background: #6b94d4;
+  border: 2px solid #335562
+  color: #080808;
   padding: 8px 16px;
   margin-right: 8px;
   font-size: 14px;
@@ -83,7 +83,7 @@ body {
 }
 
 .filter-btn:hover {
-  background: #2e7d6b;
+  background: #4367ca;
   color: #ffffff;
 }
 
@@ -94,18 +94,19 @@ body {
   padding: 20px;
   margin: 0 20px 20px 0;
   border: 1px solid #eeeeee;
-  background: #fafafa;
+  background: #a3b0ef;
+  border-radius: 4%;
 
 }
 
 #events .card h3 {
-  color: #2e7d6b !important;
+  color: #1b349a !important;
   margin-top: 0;
 }
 
 .event-meta {
   color: #2c37c6;
-  font-size:15px;
+  font-size: 15px;
   font-weight: 800;
 }
 
@@ -117,12 +118,13 @@ body {
 
 .spots {
   font-weight: bold;
-  color: #e57373;
+
+  color: #b01611;
 }
 
 .rsvp-btn {
   display: inline-block;
-  background: #2e7d6b;
+  background: #203da7;
   color: #ffffff;
   padding: 8px 14px;
   margin-top: 10px;
@@ -139,11 +141,11 @@ body {
   font-size: 16px;
   border: 1px solid #dddddd;
   box-sizing: border-box;
-  
+
 }
 
 .submit {
-  background: #2e7d6b;
+  background: #25409b;
   color: #ffffff;
   border: none;
   padding: 12px 24px;
@@ -152,8 +154,18 @@ body {
 }
 
 .success {
-  color: #81c784;
+  color: #9981c7;
   margin-top: 10px;
+}
+
+.formevent{
+  padding: 50px;
+  width: 60%;
+  height: 100%;
+  border: #0d0d0d;
+  align-items: center;
+  background:#6a7acc;
+  
 }
 
 #recent-list li {
@@ -167,7 +179,7 @@ body {
 }
 
 #footer {
-  background: #2e7d6b;
+  background: #102681;
   color: #ffffff;
   text-align: center;
   padding: 20px;
