@@ -148,13 +148,22 @@ ISSUE #8    Missing Meta Description
 ISSUE #9   HTML Injection and Cross-Site Scripting (XSS) Vulnerability
 ---------
 - HTML Injection and Cross-Site Scripting (XSS) vulnerability.
-- Where: index.html, line 40.
+- Where: app.js, line 132, 1389 & 141
 - Evidence: Submitting the following input caused the entire page background to turn red:
 <img src="x" onerror="document.body.style.background='red'">
 - Who it affects: Website owners and their customers. Website owners may face security risks, reputational damage, and loss of customer trust. Customers may be exposed to malicious scripts that could access sensitive information or perform unauthorized actions.
 - Root cause: The user's provided name is inserted into the HTML without being safely handled as plain text. The website does not properly prevent user-supplied HTML and JavaScript from being interpreted by the browser.
 - Severity: High. User input can execute JavaScript in the browser, potentially allowing malicious actions beyond changing the page's appearance.
 - Recommended fix: Treat all user provided input as text, not HTML. The  textContent has to be used instead of innerHTML. 
+change 
+  document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+ list.textContent = '';  line 139 js
+  
+ list.textContent += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';    line 141  js
+  for 
+
+  change innerHTML for textContent 
+
 
 
 ---------
@@ -205,3 +214,6 @@ With:
 localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
 
+
+
+Math.round   en weather
