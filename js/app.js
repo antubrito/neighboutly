@@ -109,7 +109,7 @@ function loadWeather() {
     })
     .then(function (data) {
       document.getElementById('weather').innerHTML =
-        'Today at the centre: ' + Math.round(data.current.temperature_2m )+ '&deg;C';
+        'Today at the centre: ' + Math.round(data.current.temperature_2m) + '&deg;C';
     })
     .catch(function (error) {
       console.error('Weather API error:', error);
@@ -131,7 +131,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     if (events[i].id == eventId) ev = events[i];
   }
 
-  rsvps.push({ name: name, email: email, event: ev.title });
+  rsvps.push({ name: name, email: email, event: ev.title }); // stringify
   localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
   document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
