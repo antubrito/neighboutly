@@ -195,7 +195,7 @@ Using e.currentTarget ensures that always references the button to which the eve
 This ensures that the category filters work consistently and display the corresponding events.
 
 ---------
-ISSUE #12  Invalid JSON Format in LocalStorage
+ISSUE #13  Invalid JSON Format in LocalStorage
 ---------
 
 - What: Invalid JSON data in localStorage causes a JavaScript parsing error when retrieving recent RSVP records.
@@ -213,7 +213,30 @@ localStorage.setItem('rsvps', rsvps);
 With:
 localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
+---------
+ISSUE #14:  Failed Weather API Request and round the weather value
+--------- 
 
+- What: The weather information fails to load because the API request cannot be completed and the weather value needs to be rounded.
+- Where: app.js, inside the loadWeather() function, line 106.
+fetch('http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m') 
+- Evidence: The browser console displays the error Uncaught (in promise) TypeError: Failed to fetch when the loadWeather() function attempts to retrieve weather data.
+- Who it affects: Users accessing the website. The weather information may not be displayed.
+- Root cause: The fetch() request fails to establish a successful connection with the weather API. This may be caused by a network issue, an unavailable API, or an invalid request URL.
+- Severity: Medium.
+- Recommended fix: Verify the API URL, ensure the request uses HTTPS, and implement a .catch() handler to properly handle network errors and prevent unhandled promise rejections. Add try and catch and make wait to get the element until the json is ready.
 
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (data) {
+      document.getElementById('weather').innerHTML =
+        'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
+    })
+    .catch(function (error) {
+      console.error('Weather API error:', error);
+    });
 
-Math.round   en weather
+     Math.round(data.current.temperature_2m )
+
