@@ -67,7 +67,7 @@ ISSUE #4
 - Root cause: The HTML document does not explicitly declare its primary language, leaving browsers and assistive technologies to rely on automatic language detection or default settings.
 - Severity: Low.
 - Recommended fix: Add the appropriate lang attribute to the opening <html> element to explicitly identify the primary language of the document.
-<html lang="en">
+< - html lang="en" - >
 Use lang="en" for English, lang="es" for Spanish, or the appropriate language code for the primary language of the page.
 
 
