@@ -142,10 +142,18 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
 function renderRecent() {
   rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
   var list = document.getElementById('recent-list');
-  list.textContent = '';
+  list.innerHTML = '';
   for (var i = 0; i < rsvps.length; i++) {
-    list.textContent += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+    var liTag = document.createElement('li');
+    
+
+    liTag.textContent += rsvps[i].name + ' is going to ' + rsvps[i].event;
+
+    list.appendChild(liTag);
   }
+
+
+
 }
 
 function init() {

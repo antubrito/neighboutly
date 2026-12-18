@@ -183,7 +183,24 @@ The e.target property identifies the specific HTML element that was clicked, whi
 Using e.currentTarget ensures that always references the button to which the event listener is attached, regardless of where the user clicks within it. The dataset.category property then correctly retrieves the value of the data-category attribute.
 This ensures that the category filters work consistently and display the corresponding events.
 
+---------
+ISSUE #12 Invalid JSON Format in LocalStorage 
+---------
 
+- What: Invalid JSON data in localStorage causes a JavaScript parsing error when retrieving recent RSVP records.
+Where: app.js, in the RSVP form submission handler and the renderRecent() function, line 137.
+- Evidence: The browser console displays the error Uncaught SyntaxError: "[object Object]" is not valid JSON when the renderRecent() function attempts to retrieve and parse the stored RSVP data.
+- Who it affects: Users accessing the Recent RSVPs section. Previously stored RSVP records may not display correctly.
+- Root cause: The RSVP data is saved to localStorage without using JSON.stringify() and JavaScript converts the array of objects into an invalid string ([object Object]) producing a syntax error.
+- Severity: High.
+- Recommended fix: Use JSON.stringify() when saving the RSVP data to localStorage to convert the JavaScript array into a valid JSON string.
+
+Run beofre in the console localStorage.removeItem('rsvps'); to delete the old RSVP data stored in the browser's Local Storage.
+
+Replace:
+localStorage.setItem('rsvps', rsvps);
+With:
+localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
 ---------
 ISSUE #13:  Failed Weather API Request and round the weather value
@@ -212,27 +229,10 @@ fetch('http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&cur
 
      Math.round(data.current.temperature_2m )
 
----------
-ISSUE #14 Invalid JSON Format in LocalStorage
----------
 
-- What: Invalid JSON data in localStorage causes a JavaScript parsing error when retrieving recent RSVP records.
-Where: app.js, in the RSVP form submission handler and the renderRecent() function, line 137.
-- Evidence: The browser console displays the error Uncaught SyntaxError: "[object Object]" is not valid JSON when the renderRecent() function attempts to retrieve and parse the stored RSVP data.
-- Who it affects: Users accessing the Recent RSVPs section. Previously stored RSVP records may not display correctly.
-- Root cause: The RSVP data is saved to localStorage without using JSON.stringify() and JavaScript converts the array of objects into an invalid string ([object Object]) producing a syntax error.
-- Severity: High.
-- Recommended fix: Use JSON.stringify() when saving the RSVP data to localStorage to convert the JavaScript array into a valid JSON string.
-
-Run beofre in the console localStorage.removeItem('rsvps'); to delete the old RSVP data stored in the browser's Local Storage.
-
-Replace:
-localStorage.setItem('rsvps', rsvps);
-With:
-localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
 ---------
-ISSUE #15 Search Filtering Error When Using Uppercase Letters
+ISSUE #14 Search Filtering Error When Using Uppercase Letters
 ---------
 
 
@@ -256,4 +256,33 @@ if (
   events[i].title.toLowerCase().includes(term) ||
   events[i].description.toLowerCase().includes(term)
 ) {
+
+
+---------
+ISSUE #15 RSVP Attendee List Not Displaying Correctly
+---------
+- What: The RSVP section does not correctly display the list of people who registered to attend the events.
+- Where: In app.js, inside the loop that displays the RSVP attendees.
+- Evidence: Instead of displaying the attendees as a proper list, the browser displays HTML tags such as <li> as plain text. As a result, users cannot see the RSVP information in the expected list format.
+- Who it affects: All users who want to see which people are attending each event.
+- Root cause: The code uses list.textContent to insert HTML markup. However, textContent treats HTML tags as plain text instead of creating HTML elements.
+- Severity: Low.
+- Recommended fix: Use document.createElement() to create each <li> element, textContent to insert the attendee's information, and appendChild() to add each item to the list.
+Before (Error):
+for (var i = 0; i < rsvps.length; i++) {
+  list.textContent += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+}
+After (Fix):
+for (var i = 0; i < rsvps.length; i++) {
+  var li = document.createElement('li');
+
+  li.textContent = rsvps[i].name + ' is going to ' + rsvps[i].event;
+
+  list.appendChild(li);
+}
+
+Note: The issue could also be fixed using innerHTML, which interprets HTML tags and renders them as elements. However, using innerHTML with user-provided data can introduce security risks, such as Cross-Site Scripting (XSS), if the input is not properly sanitized. Therefore, createElement() combined with textContent is the recommended and safer approach.
+
+
+
 
