@@ -4,42 +4,16 @@
 Neighbourly is a community-centre events website designed to help people discover and participate in free local activities for all ages. It provides information about upcoming workshops, social gatherings, and sports activities.
 
 ---
+## LIGHTHOUSE AUDIT RESULTS
 
-📊 Initial Lighthouse Scores
+Before Fixes
 
-Performance
+| PERFORMANCE | ACCESSIBILITY | BEST PRACTICES | SEO |
+|:---:|:---:|:---:|:---:|
+| ![81](https://img.shields.io/badge/81-orange?style=for-the-badge) | ![56](https://img.shields.io/badge/56-red?style=for-the-badge) | ![73](https://img.shields.io/badge/73-orange?style=for-the-badge) | ![82](https://img.shields.io/badge/82-green?style=for-the-badge) |
 
-Accessibility
 
-Best Practices
-
-SEO
-
-81
-
-56
-
-73
-
-82
-
-📊 Final Lighthouse Scores (After Improvements)
-
-Performance
-
-Accessibility
-
-Best Practices
-
-SEO
-
-XX
-
-XX
-
-XX
-
-XX
+After Fixes
 
 
 
