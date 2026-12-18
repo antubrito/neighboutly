@@ -5,6 +5,44 @@ Neighbourly is a community-centre events website designed to help people discove
 
 ---
 
+📊 Initial Lighthouse Scores
+
+Performance
+
+Accessibility
+
+Best Practices
+
+SEO
+
+81
+
+56
+
+73
+
+82
+
+📊 Final Lighthouse Scores (After Improvements)
+
+Performance
+
+Accessibility
+
+Best Practices
+
+SEO
+
+XX
+
+XX
+
+XX
+
+XX
+
+
+
 # Feature: Shareable URL for Event Search Results
 
 ## Objective

@@ -1,16 +1,5 @@
 
 
-
-/________________________________/
-
-      PERFORMANCE:    81
-      ACCESSIBILITY:  56
-      BEST PRACTICES: 73
-      SEO:            82
-/________________________________/
-
-
-
 ---------
 ISSUE #1 Missing Alternative Text for Logo Image
 ---------
