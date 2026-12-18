@@ -230,3 +230,30 @@ Replace:
 localStorage.setItem('rsvps', rsvps);
 With:
 localStorage.setItem('rsvps', JSON.stringify(rsvps));
+
+---------
+ISSUE #15 Search Filtering Error When Using Uppercase Letters
+---------
+
+
+- What: The search filter does not correctly find matching results when the user types uppercase letters.
+- Where: In app.js, inside the search input event listener.
+- Evidence: When a user searches using uppercase letters, the filter may not return matching events because JavaScript's includes() method is case-sensitive. For example, searching for "MUSIC" will not match an event title containing "Music".
+- Who it affects: All users who use the search field to find events, regardless of their preferred typing style.
+- Root cause: The search term and the event titles and descriptions are compared without converting them to the same letter case.
+- Severity: Low.
+- Recommended fix: Use the toLowerCase() method to convert the search term, event titles, and descriptions to lowercase before comparing them. This ensures the search works regardless of whether the user types uppercase or lowercase letters.
+Before (Error):
+var term = document.getElementById('search').value;
+
+if (events[i].title.includes(term)) {
+
+
+After (Fix):
+var term = document.getElementById('search').value.toLowerCase();
+
+if (
+  events[i].title.toLowerCase().includes(term) ||
+  events[i].description.toLowerCase().includes(term)
+) {
+

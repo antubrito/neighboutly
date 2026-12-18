@@ -72,10 +72,10 @@ function goToRsvp(id) {
 
 // search
 document.getElementById('search').addEventListener('input', function () {
-  var term = document.getElementById('search').value;
+  var term = document.getElementById('search').value.toLowerCase();
   var results = [];
   for (var i = 0; i < events.length; i++) {
-    if (events[i].title.includes(term)) {
+    if (events[i].title.toLowerCase().includes(term) || events[i].description.toLowerCase().includes(term)) {
       results.push(events[i]);
     }
   }
