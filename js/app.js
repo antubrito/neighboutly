@@ -102,6 +102,7 @@ for (var b = 0; b < buttons.length; b++) {
 }
 
 // weather for the centre (Toronto)
+//add https segure  link
 function loadWeather() {
   fetch('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
     .then(function (response) {
