@@ -7,10 +7,11 @@ Neighbourly is a community-centre events website designed to help people discove
 ## LIGHTHOUSE AUDIT RESULTS
 
 Before Fixes
+## LIGHTHOUSE AUDIT RESULTS
 
 | PERFORMANCE | ACCESSIBILITY | BEST PRACTICES | SEO |
 |:---:|:---:|:---:|:---:|
-| ![81](https://img.shields.io/badge/81-orange?style=for-the-badge) | ![56](https://img.shields.io/badge/56-red?style=for-the-badge) | ![73](https://img.shields.io/badge/73-orange?style=for-the-badge) | ![82](https://img.shields.io/badge/82-green?style=for-the-badge) |
+| ![81%](https://img.shields.io/badge/81%25-orange?style=for-the-badge) | ![56%](https://img.shields.io/badge/56%25-red?style=for-the-badge) | ![73%](https://img.shields.io/badge/73%25-orange?style=for-the-badge) | ![82%](https://img.shields.io/badge/82%25-green?style=for-the-badge) |
 
 
 After Fixes
