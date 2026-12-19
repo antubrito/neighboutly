@@ -89,7 +89,7 @@ function fillEventSelect() {
   }
 }
 
-function goToRsvp(id) {
+function goToRsvp(id)  {
   document.getElementById('event-select').value = id;
   location.href = '#rsvp';
 }
