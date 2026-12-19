@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lan="en">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
   <meta name='description'
     content='Neighbourly is a community-centre events website designed to help people discover and participate in free local activities for all ages'>
-
+</head>
 <body>
 
   <div id="header">
@@ -35,16 +35,20 @@
         <button class="filter-btn" data-category="Sports"><span>Sports</span></button>
       </div>
 
-      <div id="events"></div>
+      <div class="events-container" id="events"></div>
 
       <div style="clear:both"></div>
       <div class="formevent">
         <h2 id="rsvp">RSVP for an event</h2>
         <form id="rsvp-form">
-          <input type="text" id="name" placeholder="Your name">
-          <input type="text" id="email" placeholder="Email">
+          <label for="name" > NAME:</label>
+  
+          <input type="text" id="name" placeholder="Your name" required>
+          <label for="email"> EMAIL:</label>
+          <input type="text" id="email" placeholder="Email" required> 
           <label for="event-select">SELECT EVENT:</label>
           <select id="event-select"></select>
+          <label for="message"> MESSAGE</label>
           <textarea id="message" placeholder="Anything we should know?"></textarea>
           <button type="submit" class="submit">Send RSVP</button>
         </form>
@@ -63,11 +67,11 @@
           every age. All events are free unless noted.</p>
       </div>
     </div>
-
-    <div id="footer">
-      <p>&copy; Neighbourly Community Centre</p>
-    </div>
   </main>
+    <footer id="footer">
+      <p>&copy; Neighbourly Community Centre</p>
+    </footer>
+
 
   <script src="js/app.js"></script>
 </body>

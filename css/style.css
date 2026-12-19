@@ -5,6 +5,7 @@ body {
   margin: 0;
   background: #f3f4f6;
   color: #0d0d0d;
+
 }
 
 *:focus {
@@ -74,7 +75,7 @@ body {
 
 .filter-btn {
   background: #6b94d4;
-  border: 2px solid #335562
+  border: 2px solid #335562;
   color: #080808;
   padding: 8px 16px;
   margin-right: 8px;
@@ -89,25 +90,75 @@ body {
 
 .card {
   float: left;
-  width: 340px;
+  width: 100;
   height: 260px;
   padding: 20px;
-  margin: 0 20px 20px 0;
+
   border: 1px solid #0e0c0c;
-  background: #d5d7e3;
+  background: #bdbfcc;
   border-radius: 4%;
 
 }
 
-.card:hover {
-  
-  border: 1px solid #3780bb;
-  background: #86b3c9;
-  
-  
+label {
+
+  /* Coloca el label en su propia línea */
+  display: block;
+
+  /* Mismo ancho que las cajas del formulario */
+  width: 500px;
+
+  /* Centra el bloque horizontalmente
+       y deja 6px de separación debajo */
+  margin: 0 auto 6px;
+
+  /* Alinea el texto al borde izquierdo de la caja */
+  text-align: left;
+
+  color: rgb(10, 10, 11);
+  font-weight: bolder;
+  font-size: 18px;
+}
+
+#rsvp-form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+
 
 }
 
+#rsvp-form
+{
+border-style: solid;
+width: 97%;
+
+}
+
+#rsvp {
+
+  color: rgb(12, 13, 13);
+  text-align: center;
+  font-size: 30px;
+  font-weight: bolder;
+
+}
+.card:hover {
+
+  border: 1px solid #3780bb;
+  background: #929ec3;
+}
+
+.events-container {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  column-gap: 15px;
+  /* Espacio horizontal */
+  row-gap: 20px;
+  /* Espacio vertical */
+}
 
 #events .card h3 {
   color: #1b349a !important;
@@ -139,6 +190,7 @@ body {
   padding: 8px 14px;
   margin-top: 10px;
   cursor: pointer;
+
 }
 
 #rsvp-form input,
@@ -151,16 +203,25 @@ body {
   font-size: 16px;
   border: 1px solid #dddddd;
   box-sizing: border-box;
+  margin: auto;
+
 
 }
 
 .submit {
+
+  /* display: block: permite que el botón se comporte como un bloque. 
+   /*  margin: 0 auto: centra el botón horizontalmente. */
+  display: block;
+  margin: 0 auto;
+  margin-top: 20px;
   background: #25409b;
   color: #ffffff;
   border: none;
   padding: 12px 24px;
   font-size: 16px;
   cursor: pointer;
+
 }
 
 .success {
@@ -168,25 +229,48 @@ body {
   margin-top: 10px;
 }
 
-.formevent{
-  padding: 0px;
-  width: 50%;
+.formevent {
+
+  width: 98%;
   height: 100%;
   border: #0d0d0d;
   align-items: center;
-  background:#6a7acc;
-  padding : 30px 0px 30px 35px
-  
+  background: #6a7acc;
+  padding: 30px 0px 30px 35px;
+  margin: 20px auto;
 }
 
 #recent-list li {
-  color: #999999;
-  font-size: 14px;
+  color: #f0f5f5;
+  font-size: 18px;
+}
+
+#recent {
+
+  background: #6a7acc;
+
+  padding: 20px;
+  font-size: 20px;
+  width: 98%;
+
+
+}
+#about
+{
+  width: 98%;
+  color:#040405;
+  background: #929ec3;
+  padding: 20px;
+  font-size: 18px;
+  
+
 }
 
 .about-text {
-  color: #aaaaaa;
-  width: 700px;
+  color: #0c0c0c;
+  width: 100%;
+  border: #080808;
+
 }
 
 #footer {
@@ -194,5 +278,28 @@ body {
   color: #ffffff;
   text-align: center;
   padding: 20px;
-  margin-top: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+
+@media (min-width: 1024px) {
+
+
+
+
+.events-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    column-gap: 15px;
+    /* Espacio horizontal */
+    row-gap: 20px;
+    /* Espacio vertical */
+  }
+
+
+
 }

@@ -9,16 +9,38 @@ var events = [];
 var rsvps = [];
 
 
+// Store the current filter selections for the Shareable URL
+var selectedCategory = 'all'; //Stores the category selected by the user.
+var searchTerm = ''; //Stores the text entered by the user in the search input.
+
+
+
+
+
 function loadEvents() {
-  fetch('data/events.json')
-    .then(function (response) {
+
+  
+  fetch('data/events.json') // fetch solicita el archivo JSON que contiene todos los eventos disponibles.
+
+    .then(function (response) { // Cuando recibimos la respuesta del servidor, convertimos el contenido JSON en datos JavaScript.
       return response.json();
     })
-    .then(function (data) {
+    .then(function (data) {    // Cuando los datos están disponibles, ejecutamos esta segunda función.
+
+      // Guarda los eventos recuperados del JSON.
       events = data;
+
+      // Ordena los eventos.
       sortEvents();
-      renderEvents(events);
+
+      // Aplica los filtros y muestra los resultados.
+      // ESTA ES LA LÍNEA QUE TE FALTA.
+      applyFilters();
+
+      // Llena la lista desplegable del formulario RSVP.
       fillEventSelect();
+
+      // Muestra los eventos en la consola.
       console.log('events', events);
     });
 }
@@ -53,6 +75,8 @@ function renderEvents(list) {
   }
 }
 
+
+
 function fillEventSelect() {
   var select = document.getElementById('event-select');
 
@@ -70,36 +94,212 @@ function goToRsvp(id) {
   location.href = '#rsvp';
 }
 
-// search
+// search value, add lister to the serach input
+// Search events
+// Escucha cuando el usuario escribe en el buscador.
 document.getElementById('search').addEventListener('input', function () {
-  var term = document.getElementById('search').value.toLowerCase();
-  var results = [];
-  for (var i = 0; i < events.length; i++) {
-    if (events[i].title.toLowerCase().includes(term) || events[i].description.toLowerCase().includes(term)) {
-      results.push(events[i]);
-    }
-  }
-  renderEvents(results);
+
+  // Guarda el texto introducido por el usuario.
+  searchTerm = document.getElementById('search').value.toLowerCase().trim();
+
+  // Aplica ambos filtros y muestra los resultados.
+  applyFilters();
+
+  // Actualiza la URL con los criterios actuales.
+  updateShareableURL(selectedCategory, searchTerm);
+
 });
 
+
+
+
+function updateShareableURL(categoryParam, searchParam) {
+
+  // Get the current page URL.
+  var currentURL = new URL(window.location.href);
+
+  // Add the category parameter.
+  currentURL.searchParams.set('category', categoryParam);
+
+  // Add the search parameter.
+  currentURL.searchParams.set('search', searchParam);
+
+
+  // Update the browser URL without reloading the page.  
+  window.history.pushState(null, '', currentURL.href);
+
+}
+
+
+function readFiltersFromURL() {
+
+
+  //Get the parameter from the current URL
+  var params = new URLSearchParams(window.location.search);
+
+  //Recovery the selected category
+  selectedCategory = params.get('category') || 'all';
+
+  // Recover the search text
+  searchTerm = params.get('search') || '';
+
+
+  //restore the text in the search input
+  document.getElementById('search').value = searchTerm;
+
+
+
+}
+// Verificamos si el evento coincide con la categoría.
+//
+// Si selectedCategory es 'all', aceptamos cualquier evento.
+//
+// Si no es 'all', verificamos si la categoría del evento
+// es igual a la categoría seleccionada por el usuario.
+//
+// || significa OR (una condición O la otra).
+//
+// matchesCategory guardará true o false.
+
+function applyFilters() {
+
+  // Creamos un array vacío para guardar
+  // los eventos que coincidan con los filtros.
+  var results = [];
+
+
+  // Recorremos todos los eventos disponibles.
+  // IMPORTANTE: se escribe length, no lenght.
+  for (var i = 0; i < events.length; i++) {
+
+
+    // Verificamos si el evento coincide
+    // con la categoría seleccionada.
+    var matchesCategory =
+      selectedCategory == 'all' ||
+      events[i].category == selectedCategory;
+
+
+    // Verificamos si el texto buscado aparece
+    // en el título o en la descripción.
+    //
+    // IMPORTANTE: esta instrucción debe estar
+    // DENTRO del for.
+    var matchesSearch =
+      events[i].title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      events[i].description.toLowerCase().includes(searchTerm.toLowerCase());
+
+
+    // Verificamos que ambas condiciones sean verdaderas.
+    if (matchesCategory && matchesSearch) {
+
+      // Guarda el evento que coincide.
+      results.push(events[i]);
+
+    }
+
+  } // Aquí termina el for.
+
+
+  // Muestra los resultados después de recorrer
+  // todos los eventos.
+  renderEvents(results);
+
+}
+/* 
+
+document.getElementById('search').addEventListener('input', function () {
+
+  searchTerm = document.getElementById('search').value.toLowerCase().trim();
+
+  var results = [];
+
+  for (var i = 0; i < events.length; i++) {
+
+    if (
+      events[i].title.toLowerCase().includes(searchTerm) ||
+      events[i].description.toLowerCase().includes(searchTerm)
+    ) {
+      results.push(events[i]);
+    }
+
+  }
+
+  renderEvents(results);
+
+  updateShareableURL(selectedCategory, searchTerm);
+
+}); */
+
+// Search input listener.
+//¿Por qué hacemos este cambio ?
+//  Porque el for y el renderEvents(results) ya existen dentro de applyFilters().
+// search value, add lister to the serach input
+
+document.getElementById('search').addEventListener('input', function () {
+
+  // Busca el elemento HTML con el ID 'search'.
+  // El evento 'input' se ejecuta cada vez que
+  // el usuario escribe o elimina una letra.
+  searchTerm = document.getElementById('search').value.toLowerCase().trim();
+
+  var results = [];
+
+  // Llama a la función que acabamos de crear.
+  // Esta función busca los eventos que coinciden
+  // con la categoría Y con el texto introducido.
+  // También muestra los resultados encontrados.
+
+  applyFilters();
+ 
+
+  // Envía la categoría seleccionada y el texto buscado
+  // a la función que actualiza la URL del navegador.
+
+  updateShareableURL(selectedCategory, searchTerm);
+
+
+
+
+}
+);
+
+
 // category filter
-var buttons = document.querySelectorAll('.filter-btn'); // save all buttons with class filter-btn en buttons that is an array 
+// querySelectorAll busca todos los elementos HTML que tienen la clase filter-btn.
+// Guarda todos los botones encontrados en buttons.
+var buttons = document.querySelectorAll('.filter-btn'); // save all buttons with class filter-btn en buttons that is an array
+
+// Recorremos todos los botones encontrados.
+// b representa la posición de cada botón.
 for (var b = 0; b < buttons.length; b++) {
+
+  // Agregamos un evento click a cada botón. La función se ejecuta cuando el usuario presiona uno de los botones. e contiene información sobre el evento click.
   buttons[b].addEventListener('click', function (e) {
-    var category = e.currentTarget.dataset.category; // has the category value of the button pressed, e.target is the element thhat was clicked 
-    if (category == 'all') {
-      renderEvents(events);
-      return;
-    }
-    var results = [];
-    for (var i = 0; i < events.length; i++) {
-      if (events[i].category == category) { //takes all realted with the dataset found, dataset gets the value of the data-category
-        results.push(events[i]);
-      }
-    }
-    renderEvents(results);
+
+
+
+    // e.currentTarget representa el botón que tiene asociado el listener. dataset.category obtiene el valor del atributo data-category que tiene ese botón en el HTML. Guardamos ese valor en selectedCategory.
+    selectedCategory = e.currentTarget.dataset.category; // has the category value of the button pressed, e.target is the element thhat was clicked
+
+    // Aplica los filtros de categoría y búsqueda.
+    // Muestra los eventos que cumplen ambos criterios.
+    applyFilters();
+
+    // Actualiza la URL para guardar la nueva categoría
+    // y conservar el texto que el usuario había buscado.
+
+    updateShareableURL(selectedCategory, searchTerm);
+    
   });
 }
+
+
+
+
+
+
+
 
 // weather for the centre (Toronto)
 //add https segure  link
@@ -145,7 +345,7 @@ function renderRecent() {
   list.innerHTML = '';
   for (var i = 0; i < rsvps.length; i++) {
     var liTag = document.createElement('li');
-    
+
 
     liTag.textContent += rsvps[i].name + ' is going to ' + rsvps[i].event;
 
@@ -157,6 +357,8 @@ function renderRecent() {
 }
 
 function init() {
+
+  readFiltersFromURL();
   loadEvents();
   loadWeather();
   renderRecent();

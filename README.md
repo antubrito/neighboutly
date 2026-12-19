@@ -3,8 +3,6 @@
 
 Neighbourly is a community-centre events website designed to help people discover and participate in free local activities for all ages. It provides information about upcoming workshops, social gatherings, and sports activities.
 
----
-## LIGHTHOUSE AUDIT RESULTS
 
 Before Fixes
 ## LIGHTHOUSE AUDIT RESULTS
@@ -51,4 +49,14 @@ Improve usability, navigation, and accessibility by allowing users to share and 
 The feature provides a consistent browsing experience while reducing unnecessary page reloads and making event discovery more convenient.
 
 ---
+# Card Constraint.
 
+## Event Card Hover Effect
+
+A hover effect was implemented on the event cards to visually highlight the card the user is currently viewing.
+
+When the user moves the mouse over an event card, its appearance changes, making it easier to identify which event they are reviewing.
+
+This visual feedback improves the user experience by making event navigation more intuitive and helping users distinguish between different event cards.
+
+---
